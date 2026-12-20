@@ -1,6 +1,7 @@
 const video = document.querySelector("#hero video");
 const hero=document.getElementById("hero")
-if (sessionStorage.getItem('introPlayed')){
+const isReload=performance.getEntriesByType("navigation")[0].type==="reload";
+if (sessionStorage.getItem('introPlayed') && !isReload){
   video.pause();
   hero.style.display="none";
 }else {

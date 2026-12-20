@@ -213,7 +213,7 @@ header{
 } 
 
 #expense-list, #settlement-list{
-    padding 25px;
+    padding: 25px;
     color: rgb(17, 40, 59)
 }
 .dashboard-panels a {
@@ -224,7 +224,7 @@ header{
     border-radius:10px;
     transition: background-color 0.3s;
 }
-.balace-panel{
+.balance-panel{
     overflow-x:auto;
 
 }
@@ -302,7 +302,7 @@ box-shadow:  0 8px 30px rgba(30,27,75,0.2);
     gap: 15px;
 }
 #member-list{
-    display: gird;
+    display: grid;
     gap: 10px;
 }
 #add-member{
@@ -324,7 +324,41 @@ box-shadow:  0 8px 30px rgba(30,27,75,0.2);
     cursor: pointer;
 }
 @media(max-width:400px){
-.data-fields{
+.date-fields{
     grid-template-columns: 1fr
 }
+}
+.trip-form-card select{
+    width: 100%;
+    padding: 13px;
+    border: 1px  solid #b8a4f5;
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: white;
+    color: #40365e;
+}
+#split-members{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+#split-members label{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    background-color: #e6e0ff;
+    padding: 10px;
+    border: 8px;
+    cursor: pointer;
+}
+#split-members input{
+    width:auto;
+    accent-color: #4338ca;
+}
+.expense-row, #settlement-list p { 
+    background: #e6e0ff;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    color: #40365e;
 }
