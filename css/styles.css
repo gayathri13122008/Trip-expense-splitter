@@ -204,7 +204,8 @@ header{
     background-color: white;
     border: 1px solid #BDDDFC;
     border-radius: 15px;
-    padding: 25px 5px;
+    padding: 25px;
+    margin-bottom: 15px;
 }
 .expense-panel h2, .settlement-panel h2,  .balance-panel h2 {
     font-size:20px;
@@ -256,4 +257,74 @@ color: #384959
         min-height: 180px;
         padding: 20px;
     }
+}
+.new-trip-page{
+ max-width: 750px;
+ margin: auto;
+ padding:  30px;
+}
+.trip-form-card{
+    background: white;
+    border-radius: 20px;
+    padding: 35px;
+margin-top:20px;
+box-shadow:  0 8px 30px rgba(30,27,75,0.2);
+}
+.trip-form-card h1{
+    color: #1e1b4b;
+    font-size: 32px;
+    margin-bottom:10px;
+}
+.trip-form-card form{
+    display: flex;
+    flex-direction: column;
+    gap:15px;
+    margin-top: 25px;
+}
+.trip-form-card label{
+    font-weight: 600;
+    color: #40365e;
+}
+.trip-form-card  input{
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #b8a4f5;
+    border-radius: 8px;
+    font-size: 15px;
+}
+.trip-form-card input:focus{
+    outline: 2px solid #9b87de;
+}
+.date-fields{
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+#member-list{
+    display: gird;
+    gap: 10px;
+}
+#add-member{
+    padding:12px;
+    background: #e6e0ff;
+    color: #40365e;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+}
+.create-trip-btn{
+    padding: 15px;
+    background: linear-gradient(135deg, #1e1b4b,#4338ca);
+    color: white;
+    border: none;
+    border-radius: 10PX;
+    font-size: 16px;
+    cursor: pointer;
+}
+@media(max-width:400px){
+.data-fields{
+    grid-template-columns: 1fr
+}
 }
