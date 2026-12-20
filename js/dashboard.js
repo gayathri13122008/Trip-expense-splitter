@@ -1,3 +1,9 @@
+document.querySelectorAll(".nav-links").forEach(function (link) {
+    link.addEventListener("click", function () {
+        document.getElementById("nav-toggle").checked = false;
+    });
+});
+
 const savedTrip=localStorage.getItem("currentTrip");
 if (savedTrip)
 {

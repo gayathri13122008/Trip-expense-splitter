@@ -8,11 +8,11 @@
     <script src="../js/intro.js" defer></script>
     <script src="../js/dashboard.js" defer></script>
 </head>
+<body>
  <header>
         <h3>DASHBOARD</h3>
         
    
-<body>
 <div id="hero">
  <video autoplay muted playsinline ><source src="../assets/16860211_3840_2160_30fps.mp4" type="video/mp4"></video>
  <div class="container"> 
@@ -30,7 +30,7 @@
             <h2>TRIALLEDGER</h2>
          <span class="nav-close">
             <label for="nav-toggle">
-                <svg assets/close_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
                     <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
                 </svg>
             </label>
@@ -38,15 +38,15 @@
         </div>
     
     <ul class="nav-items">
-        <li><a href="" class="nav-links">Overview</a></li>
+        <li><a href="#overview" class="nav-links">Overview</a></li>
         <li><a href="../pages/expenses.htm" class="nav-links">Expenses</a></li>
-        <li><a href="" class="nav-links">Balances</a></li>
-         <li><a href="" class="nav-links">Settleup</a></li>
-        <li><a href="" class="nav-links">Members</a></li>
+        <li><a href="#balances" class="nav-links">Balances</a></li>
+         <li><a href="#settlements" class="nav-links">Settleup</a></li>
+        <li><a href="#balances" class="nav-links">Members</a></li>
         <li><a href="../pages/new-trip.htm" class="nav-links">New Trip</a></li>
     </ul>
     </nav>
-<main class="dashboard-content">
+<main class="dashboard-content" id="overview">
 <section class="trip-banner">
     <p id="trip-location"></p>
     <h1 id="trip-name">No trip selected</h1>
@@ -79,17 +79,17 @@
     </div>
     <a href="../pages/expenses.htm">View All Expenses</a>
 </section>
-<section class="settlement-panel">
+<section class="settlement-panel" id="settlements">
     <h2>Settlement Plan</h2>
 
     <div id="settlement-list">
         <p>No outstanding settlements.</p>
     </div>
 
-    <a href="../pages/settlements.htm">View Settlements</a>
+    <a href="#settlement-list">View Settlements</a>
 </section>
 </div>
-<section class="balance-panel">
+<section class="balance-panel" id="balances">
     <h2>Participant Balances</h2>
     <table>
         <thead>
