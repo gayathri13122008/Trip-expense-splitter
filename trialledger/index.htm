@@ -5,11 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TRIP EXPENSE SPLITTER</title>
     <link rel="stylesheet" href="../css/styles.css">
+    <script src="../js/intro.js" defer></script>
 </head>
+ <header>
+        <h3>DASHBOARD</h3>
+        
+   
 <body>
 <div id="hero">
- <video autoplay muted loop playsinline><source src="../assets/16860211_3840_2160_30fps.mp4" type="video/mp4"></video>
- <div class="container"> TRIALLEDGER</div>
+ <video autoplay muted playsinline ><source src="../assets/16860211_3840_2160_30fps.mp4" type="video/mp4"></video>
+ <div class="container"> 
+    <h1>TRIALLEDGER</h1> 
+    <h2>TRIP EXPENSE SPLITTER</h2> 
 </div>
+</div>
+<input type="checkbox" id="nav-toggle" hidden>
+<label class="nav-btn" for="nav-toggle" aria-label="Toggle navigation">
+    <img src="../assets/menu-burger.svg" alt="menu">
+</label>
+</header>
+    <nav class="navbar">
+        <div class="nav-head">
+            <h2>TRIALLEDGER</h2>
+         <span class="nav-close">
+            <label for="nav-toggle">
+                <svg assets/close_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                </svg>
+            </label>
+         </span>
+        </div>
+    
+    <ul class="nav-items">
+        <li><a href="" class="nav-links">Overview</a></li>
+        <li><a href="../pages/expenses.htm" class="nav-links">Expenses</a></li>
+        <li><a href="" class="nav-links">Balances</a></li>
+         <li><a href="" class="nav-links">Settleup</a></li>
+        <li><a href="" class="nav-links">Members</a></li>
+        <li><a href="" class="nav-links">New Trip</a></li>
+    </ul>
+    </nav>
+<main class="dashboard-content"></main>
+<section class="trip-banner">
+    <p id="trip-location"></p>
+    <h1 id="trip-name">No trip selected</h1>
+    <p id="traveller-count"></p>
+</section>
+<section class="summary-cards">
+    <div class="card">
+        <p>Total Trip Spend</p>
+        <h2 id="total-spend">0</h2>
+    </div>
+     <div class="card">
+        <p>Expense Logged</p>
+        <h2 id="expense-count">0</h2>
+    </div>
+</section>
 </body>
 </html>
