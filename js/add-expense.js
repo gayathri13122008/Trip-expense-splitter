@@ -1,6 +1,19 @@
-const trip=JSON.parse(localStorage.getItem("currentTrip"));
+import { requireUser, loadTrip, saveExpense } from "./firebase.js";
 
-if (!trip||trip.members.length===0){
+const user = await requireUser();
+let trip = null;
+if (user) {
+    try {
+        trip = await loadTrip();
+    } catch (error) {
+        document.querySelector(".trip-form-card").textContent = "Unable to load trip: " + error.message;
+        throw error;
+    }
+}
+
+if (!user) {
+    document.getElementById("expense-form").inert = true;
+} else if (!trip || trip.members.length === 0) {
     alert("Please create a trip first");
     window.location.href="../pages/new-trip.htm";
 }else{
@@ -25,7 +38,7 @@ trip.members.forEach(function(member,index){
     splitMembers.appendChild(label);
 });
 const expenseForm=document.getElementById("expense-form");
-expenseForm.addEventListener("submit",function(event){
+expenseForm.addEventListener("submit",async function(event){
     event.preventDefault();
     const amount= Number(document.getElementById("amount").value);
     const gst=Number(document.getElementById("gst").value);
@@ -49,17 +62,25 @@ expenseForm.addEventListener("submit",function(event){
     
 
     const expense={
+        id: crypto.randomUUID(),
         name:document.getElementById("expense-name").value,
         amount:totalPaisa,
         payer: Number(payer.value),
         category: document.getElementById("category").value,
         shares:shares
     };
-    if (!trip.expenses){
-        trip.expenses=[];
+    if (!expense.name.trim() || !Number.isSafeInteger(totalPaisa) || totalPaisa <= 0) {
+        alert("Enter a valid expense name and amount.");
+        return;
     }
-    trip.expenses.push(expense);
-    localStorage.setItem("currentTrip",JSON.stringify(trip));
-    window.location.href="../trialledger/index.htm";
+    const button = expenseForm.querySelector("[type=submit]");
+    button.disabled = true;
+    try {
+        if (await saveExpense(trip, expense)) window.location.href = "../trialledger/index.htm";
+    } catch (error) {
+        alert("Could not save expense: " + error.message);
+        button.disabled = false;
+    }
 });
+expenseForm.querySelector("[type=submit]").disabled = false;
 }

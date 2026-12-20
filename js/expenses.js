@@ -1,5 +1,13 @@
-const trip=JSON.parse(localStorage.getItem("currentTrip"));
-const historyList=document.getElementById("history-list");
+import { auth, loadTrip } from "./firebase.js";
+
+const historyList = document.getElementById("history-list");
+let trip = null;
+try {
+    trip = await loadTrip();
+} catch (error) {
+    historyList.textContent = "Unable to load expenses: " + error.message;
+    throw error;
+}
 if (trip){
     document.getElementById("history-trip-name").textContent =trip.name;
     const expenses=trip.expenses ||[];
@@ -13,5 +21,5 @@ if (trip){
         historyList.textContent="No expenses recorded";
     }
     }else {
-        historyList.textContent="Please create a trip first"
+        historyList.textContent=auth.currentUser ? "Please create a trip first." : "Please sign in to view your expenses."
     }

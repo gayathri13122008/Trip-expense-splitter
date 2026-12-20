@@ -1,13 +1,37 @@
+import { auth, loadTrip } from "./firebase.js";
+import { signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
 document.querySelectorAll(".nav-links").forEach(function (link) {
     link.addEventListener("click", function () {
         document.getElementById("nav-toggle").checked = false;
     });
 });
 
-const savedTrip=localStorage.getItem("currentTrip");
-if (savedTrip)
-{
-    const trip=JSON.parse(savedTrip);
+await auth.authStateReady();
+const accountLink = document.getElementById("account-link");
+if (auth.currentUser) {
+    accountLink.textContent = "Sign Out";
+    accountLink.addEventListener("click", async function (event) {
+        event.preventDefault();
+        try {
+            await signOut(auth);
+            window.location.href = "../pages/login.htm";
+        } catch (error) {
+            alert("Could not sign out: " + error.message);
+        }
+    });
+} else {
+    document.getElementById("trip-name").textContent = "Sign in to view your trips";
+}
+
+let trip = null;
+try {
+    trip = await loadTrip();
+} catch (error) {
+    document.getElementById("trip-name").textContent = "Unable to load trip";
+    document.getElementById("trip-location").textContent = error.message;
+}
+if (trip) {
     document.getElementById("trip-name").textContent=trip.name;
     document.getElementById("trip-location").textContent=trip.destination;
     document.getElementById("traveller-count").textContent=trip.members.length + "Travellers";
