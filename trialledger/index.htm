@@ -45,7 +45,7 @@
         <li><a href="" class="nav-links">New Trip</a></li>
     </ul>
     </nav>
-<main class="dashboard-content"></main>
+<main class="dashboard-content">
 <section class="trip-banner">
     <p id="trip-location"></p>
     <h1 id="trip-name">No trip selected</h1>
@@ -60,6 +60,51 @@
         <p>Expense Logged</p>
         <h2 id="expense-count">0</h2>
     </div>
+    <div class="card">
+        <p>Participants</p>
+        <h2 id="participant-count">0</h2>
+    </div>
+     <div class="card">
+        <p>Left to Settle</p>
+        <h2 id="remaining-balance">0</h2>
+    </div>
 </section>
+<section class="expense-panel">
+    <h2>Recent Expense</h2>
+    <a href="../pages/add-expenses.htm">+  Add Expense</a>
+    <div id="expense-list">
+        <p>No expenses recorded yet</p>
+    </div>
+    <a href="../pages/expenses.htm">View All Expenses</a>
+</section>
+<section class="settlement-panel">
+    <h2>Settlement Plan</h2>
+
+    <div id="settlement-list">
+        <p>No outstanding settlements.</p>
+    </div>
+
+    <a href="../pages/settlements.htm">View Settlements</a>
+</section>
+</div>
+<section class="balance-panel">
+    <h2>Participant Balances</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Traveller</th>
+                <th>Paid</th>
+                <th>Share</th>
+                <th>Net Balance</th>
+            </tr>
+        </thead>
+        <tbody id="balance-list">
+            <tr>
+                <td colspan="4">No participants added yet</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+</main>
 </body>
 </html>
