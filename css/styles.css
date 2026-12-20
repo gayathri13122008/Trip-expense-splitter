@@ -362,3 +362,8 @@ box-shadow:  0 8px 30px rgba(30,27,75,0.2);
     border-radius: 10px;
     color: #40365e;
 }
+#history-list{
+    display:grid;
+    gap:122px;
+    margin-top: 20px;
+}

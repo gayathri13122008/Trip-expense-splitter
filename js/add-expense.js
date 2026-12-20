@@ -28,7 +28,9 @@ const expenseForm=document.getElementById("expense-form");
 expenseForm.addEventListener("submit",function(event){
     event.preventDefault();
     const amount= Number(document.getElementById("amount").value);
-    const totalPaisa= Math.round(amount*100);
+    const gst=Number(document.getElementById("gst").value);
+    const basePaisa = Math.round(amount*100);
+    const totalPaisa=basePaisa+Math.round(basePaisa*gst/100)
     const selected=Array.from(
         document.querySelectorAll("#split-members input:checked" )
     ).map(input=>Number(input.value));
